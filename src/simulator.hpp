@@ -1,5 +1,7 @@
 #pragma once
 
+#include <limits>
+
 #include "isa.hpp"
 #include "machine.hpp"
 
@@ -8,6 +10,8 @@ class Simulator{
     MachineState state_;
     std::vector<Instruction> program_;
 
+    bool is_branch(const Instruction& inst);
+    void execute_branch(const Instruction& inst, std::uint32_t& next_pc);
     void execute(const Instruction& inst);
     void execute(const Instruction& inst, std::uint32_t& next_pc);
 
